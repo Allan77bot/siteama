@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace - AMA Champagne</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html" style="color: inherit; text-decoration: none;">AMA Champagne</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><span id="user-name-nav">Mon Compte</span></li>
+                <li><a href="#" onclick="handleLogout()" class="btn-login">Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Bienvenue, <span id="user-name-header">Client</span> !</h1>
+                <p>Gérez votre compte et découvrez nos offres exclusives</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <nav class="dashboard-nav">
+                        <a href="#" class="nav-item active" onclick="showSection('overview')">
+                            <span class="nav-icon">📊</span>
+                            <span>Vue d'ensemble</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showSection('orders')">
+                            <span class="nav-icon">📦</span>
+                            <span>Mes commandes</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showSection('reservations')">
+                            <span class="nav-icon">📅</span>
+                            <span>Mes réservations</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showSection('loyalty')">
+                            <span class="nav-icon">💎</span>
+                            <span>Programme fidélité</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showSection('profile')">
+                            <span class="nav-icon">👤</span>
+                            <span>Mon profil</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="dashboard-main">
+                    <!-- Overview Section -->
+                    <div id="overview-section" class="dashboard-content active">
+                        <h2>Vue d'ensemble</h2>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📦</div>
+                                <div class="stat-info">
+                                    <h3>3</h3>
+                                    <p>Commandes en cours</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💎</div>
+                                <div class="stat-info">
+                                    <h3>450</h3>
+                                    <p>Points fidélité</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🍾</div>
+                                <div class="stat-info">
+                                    <h3>12</h3>
+                                    <p>Champagnes achetés</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-info">
+                                    <h3>Gold</h3>
+                                    <p>Statut membre</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <h3>Actions rapides</h3>
+                            <div class="actions-grid">
+                                <a href="https://calendly.com/contact-amachampagne/30min" target="_blank" class="action-card">
+                                    <span class="action-icon">📅</span>
+                                    <span class="action-text">Réserver une dégustation</span>
+                                </a>
+                                <a href="#" onclick="showSection('orders')" class="action-card">
+                                    <span class="action-icon">🛒</span>
+                                    <span class="action-text">Nouvelle commande</span>
+                                </a>
+                                <a href="#" onclick="showSection('loyalty')" class="action-card">
+                                    <span class="action-icon">🎁</span>
+                                    <span class="action-text">Utiliser mes points</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Activité récente</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">📦</div>
+                                    <div class="activity-details">
+                                        <p class="activity-title">Commande #12345 expédiée</p>
+                                        <p class="activity-date">Il y a 2 jours</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">💎</div>
+                                    <div class="activity-details">
+                                        <p class="activity-title">+50 points fidélité gagnés</p>
+                                        <p class="activity-date">Il y a 5 jours</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">📅</div>
+                                    <div class="activity-details">
+                                        <p class="activity-title">Dégustation réservée pour le 20/12</p>
+                                        <p class="activity-date">Il y a 1 semaine</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div id="orders-section" class="dashboard-content">
+                        <h2>Mes commandes</h2>
+                        <div class="orders-list">
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div>
+                                        <h3>Commande #12345</h3>
+                                        <p class="order-date">15 novembre 2024</p>
+                                    </div>
+                                    <span class="order-status status-shipped">En cours de livraison</span>
+                                </div>
+                                <div class="order-items">
+                                    <p>2x Champagne Brut • 1x Champagne Rosé</p>
+                                </div>
+                                <div class="order-footer">
+                                    <span class="order-total">Total: 112€</span>
+                                    <a href="#" class="btn-link">Voir détails</a>
+                                </div>
+                            </div>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div>
+                                        <h3>Commande #12344</h3>
+                                        <p class="order-date">28 octobre 2024</p>
+                                    </div>
+                                    <span class="order-status status-delivered">Livrée</span>
+                                </div>
+                                <div class="order-items">
+                                    <p>1x Cuvée Prestige</p>
+                                </div>
+                                <div class="order-footer">
+                                    <span class="order-total">Total: 85€</span>
+                                    <a href="#" class="btn-link">Voir détails</a>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 2rem;">Nouvelle commande</button>
+                    </div>
+
+                    <!-- Reservations Section -->
+                    <div id="reservations-section" class="dashboard-content">
+                        <h2>Mes réservations</h2>
+                        <div class="reservations-list">
+                            <div class="reservation-card upcoming">
+                                <div class="reservation-icon">📅</div>
+                                <div class="reservation-details">
+                                    <h3>Dégustation Prestige</h3>
+                                    <p class="reservation-date">📍 20 décembre 2024 à 15h00</p>
+                                    <p class="reservation-info">Session de dégustation - 5 champagnes</p>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="reservation-status">À venir</span>
+                                    <a href="#" class="btn-link">Modifier</a>
+                                </div>
+                            </div>
+
+                            <div class="reservation-card completed">
+                                <div class="reservation-icon">✅</div>
+                                <div class="reservation-details">
+                                    <h3>Visite de la cave</h3>
+                                    <p class="reservation-date">📍 15 octobre 2024 à 14h00</p>
+                                    <p class="reservation-info">Visite guidée + dégustation</p>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="reservation-status completed-status">Complétée</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://calendly.com/contact-amachampagne/30min" target="_blank" class="btn-primary" style="margin-top: 2rem;">
+                            Nouvelle réservation
+                        </a>
+                    </div>
+
+                    <!-- Loyalty Section -->
+                    <div id="loyalty-section" class="dashboard-content">
+                        <h2>Programme de fidélité</h2>
+
+                        <div class="loyalty-overview">
+                            <div class="loyalty-card-display">
+                                <div class="loyalty-card gold">
+                                    <h3>Carte Gold</h3>
+                                    <div class="points-display">
+                                        <span class="points-number">450</span>
+                                        <span class="points-label">Points</span>
+                                    </div>
+                                    <p class="member-since">Membre depuis janvier 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="loyalty-info">
+                                <h3>Vos avantages Gold</h3>
+                                <ul class="benefits-list">
+                                    <li>✓ 10% de réduction sur toutes les commandes</li>
+                                    <li>✓ Accès prioritaire aux nouvelles cuvées</li>
+                                    <li>✓ Invitation aux événements exclusifs</li>
+                                    <li>✓ Livraison gratuite dès 50€</li>
+                                    <li>✓ Double points pendant votre mois d'anniversaire</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="points-progress">
+                            <h3>Progression vers le niveau Platine</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <p>450 / 1000 points - Plus que 550 points pour atteindre Platine !</p>
+                        </div>
+
+                        <div class="rewards-catalog">
+                            <h3>Récompenses disponibles</h3>
+                            <div class="rewards-grid">
+                                <div class="reward-card">
+                                    <h4>Bon de réduction 20€</h4>
+                                    <p class="reward-points">200 points</p>
+                                    <button class="btn-secondary">Échanger</button>
+                                </div>
+                                <div class="reward-card">
+                                    <h4>Dégustation gratuite</h4>
+                                    <p class="reward-points">300 points</p>
+                                    <button class="btn-secondary">Échanger</button>
+                                </div>
+                                <div class="reward-card">
+                                    <h4>Coffret découverte</h4>
+                                    <p class="reward-points">500 points</p>
+                                    <button class="btn-secondary disabled">Insuffisant</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div id="profile-section" class="dashboard-content">
+                        <h2>Mon profil</h2>
+
+                        <form class="profile-form" onsubmit="handleProfileUpdate(event)">
+                            <div class="form-section">
+                                <h3>Informations personnelles</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-firstname">Prénom</label>
+                                        <input type="text" id="profile-firstname" value="" placeholder="Jean">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-lastname">Nom</label>
+                                        <input type="text" id="profile-lastname" value="" placeholder="Dupont">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email">Email</label>
+                                    <input type="email" id="profile-email" value="" placeholder="votre@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-phone">Téléphone</label>
+                                    <input type="tel" id="profile-phone" value="" placeholder="+33 6 12 34 56 78">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Adresse de livraison</h3>
+                                <div class="form-group">
+                                    <label for="profile-address">Adresse</label>
+                                    <input type="text" id="profile-address" placeholder="123 Rue de la Paix">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-city">Ville</label>
+                                        <input type="text" id="profile-city" placeholder="Paris">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-postal">Code postal</label>
+                                        <input type="text" id="profile-postal" placeholder="75001">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Préférences</h3>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter-pref" checked>
+                                    <span>Recevoir la newsletter</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="offers-pref" checked>
+                                    <span>Recevoir les offres exclusives</span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+                                <button type="button" class="btn-secondary" onclick="resetForm()">Annuler</button>
+                            </div>
+                        </form>
+
+                        <div class="form-section danger-zone">
+                            <h3>Zone dangereuse</h3>
+                            <p>Une fois votre compte supprimé, toutes vos données seront définitivement effacées.</p>
+                            <button class="btn-danger">Supprimer mon compte</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AMA Champagne. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('user-name-nav').textContent = user.firstname;
+                document.getElementById('user-name-header').textContent = user.firstname;
+                document.getElementById('profile-firstname').value = user.firstname || '';
+                document.getElementById('profile-lastname').value = user.lastname || '';
+                document.getElementById('profile-email').value = user.email || '';
+                document.getElementById('profile-phone').value = user.phone || '';
+            }
+        });
+    </script>
+</body>
+</html>
